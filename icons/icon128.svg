@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#1e2535"/>
+      <stop offset="100%" stop-color="#0d1220"/>
+    </linearGradient>
+    <!-- Clip the green pill to the rounded-rect corners -->
+    <clipPath id="cap">
+      <rect width="128" height="128" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="128" height="128" rx="22" fill="url(#bg)"/>
+
+  <!-- Top green accent bar, clipped to the rounded corners -->
+  <rect x="0" y="0" width="128" height="6" fill="#00DC82" clip-path="url(#cap)"/>
+
+  <!-- "CI" — white, takes the upper 55 % of the canvas -->
+  <text
+    x="64" y="54"
+    font-family="'Segoe UI', 'Arial Black', Arial, sans-serif"
+    font-weight="900"
+    font-size="54"
+    fill="#ffffff"
+    text-anchor="middle"
+    dominant-baseline="middle">CI</text>
+
+  <!-- Hairline divider -->
+  <rect x="22" y="75" width="84" height="1.5" rx=".75" fill="#00DC82" opacity="0.30"/>
+
+  <!-- "&T" — CI&T brand green, lower portion -->
+  <text
+    x="64" y="101"
+    font-family="'Segoe UI', 'Arial Black', Arial, sans-serif"
+    font-weight="900"
+    font-size="34"
+    fill="#00DC82"
+    text-anchor="middle"
+    dominant-baseline="middle">&amp;T</text>
+</svg>

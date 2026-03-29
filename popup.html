@@ -1,0 +1,354 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Oracle Expenses</title>
+    <style>
+      :root {
+        --bg: #121212;
+        --panel: #1c1c1c;
+        --panel-2: #222427;
+        --text: #f4f4f4;
+        --muted: #b9b9b9;
+        --accent: #2cc9b6;
+        --accent-2: #289e8f;
+        --border: #323232;
+        --danger: #ef6f6f;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        font-family: "Segoe UI", "Trebuchet MS", Tahoma, sans-serif;
+        width: 360px;
+        margin: 0;
+        color: var(--text);
+        background:
+          linear-gradient(180deg, rgba(28, 28, 28, 0.94), rgba(18, 18, 18, 0.98)),
+          url("style.png") center top / cover no-repeat;
+      }
+
+      .shell {
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      /* ── Hero ── */
+      .hero {
+        background: linear-gradient(120deg, rgba(55, 68, 75, 0.88), rgba(28, 28, 28, 0.96));
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 12px;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+        position: relative;
+      }
+
+      .help-btn {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 1px solid #3a3a3a;
+        background: #232323;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+        padding: 0;
+        line-height: 1;
+      }
+
+      .help-btn:hover {
+        background: rgba(44, 201, 182, 0.15);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .title {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        margin: 0;
+      }
+
+      .subtitle {
+        font-size: 12px;
+        color: #d7d7d7;
+        margin: 4px 0 0;
+      }
+
+      /* ── Section label ── */
+      .section-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding: 0 2px;
+        margin-bottom: -4px;
+      }
+
+      /* ── Cards ── */
+      .card {
+        background: linear-gradient(180deg, var(--panel), var(--panel-2));
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px;
+      }
+
+      /* ── Tabs ── */
+      .tab-buttons {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+
+      .tab-button {
+        flex: 1;
+        border: 1px solid #3a3a3a;
+        background: #232323;
+        color: #d5d5d5;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 8px 10px;
+        cursor: pointer;
+        transition: all 120ms ease;
+      }
+
+      .tab-button.active {
+        background: rgba(44, 201, 182, 0.18);
+        border-color: var(--accent);
+        color: #ecfffc;
+        box-shadow: inset 0 0 0 1px rgba(44, 201, 182, 0.35);
+      }
+
+      .tab-content {
+        display: none;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid #2f2f2f;
+        border-radius: 10px;
+        padding: 10px;
+      }
+
+      .tab-content.active { display: block; }
+
+      /* ── Fields ── */
+      .field-label {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      #defaultProject,
+      #geminiApiKey {
+        width: 100%;
+        border: 1px solid #3d3d3d;
+        background: #171717;
+        color: #f1f1f1;
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+
+      #defaultProject::placeholder,
+      #geminiApiKey::placeholder { color: #909090; }
+
+      #defaultProject:focus,
+      #geminiApiKey:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(44, 201, 182, 0.2);
+      }
+
+      .ai-hint {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 8px;
+        line-height: 1.4;
+      }
+
+      .ai-hint a { color: var(--accent); text-decoration: none; }
+      .ai-hint a:hover { text-decoration: underline; }
+
+      .ai-log-wrap {
+        margin-top: 10px;
+      }
+
+      .ai-log-label {
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 4px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .ai-log-copy,
+      .ai-test-btn {
+        font-size: 10px;
+        background: #2a2a2a;
+        border: 1px solid #3a3a3a;
+        color: var(--muted);
+        border-radius: 4px;
+        padding: 2px 7px;
+        cursor: pointer;
+        transition: border-color 120ms, color 120ms;
+      }
+
+      .ai-log-copy:hover { border-color: var(--accent); color: var(--accent); }
+
+      .ai-test-btn { margin-top: 6px; width: 100%; padding: 6px; font-size: 11px; font-weight: 600; }
+      .ai-test-btn:hover { border-color: var(--accent); color: var(--accent); }
+      .ai-test-btn.ok  { border-color: #4caf50; color: #4caf50; }
+      .ai-test-btn.err { border-color: var(--danger); color: var(--danger); }
+
+      #aiLog {
+        width: 100%;
+        height: 110px;
+        background: #0e0e0e;
+        border: 1px solid #2f2f2f;
+        border-radius: 6px;
+        color: #c8c8c8;
+        font-family: "Consolas", "Courier New", monospace;
+        font-size: 10px;
+        padding: 6px 8px;
+        resize: none;
+        box-sizing: border-box;
+        line-height: 1.5;
+      }
+
+      /* ── Toggles ── */
+      .toggle-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid #2b2b2b;
+        margin-bottom: 8px;
+      }
+
+      .toggle-item:last-child { margin-bottom: 0; }
+
+      .toggle-text {
+        font-size: 12px;
+        color: #e3e3e3;
+        line-height: 1.35;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .switch-wrap {
+        display: inline-block;
+        position: relative;
+        width: 46px;
+        height: 26px;
+        flex-shrink: 0;
+      }
+
+      .switch-wrap input { opacity: 0; width: 0; height: 0; }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background: #4a4a4a;
+        border: 1px solid #5b5b5b;
+        transition: background 0.2s ease, border-color 0.2s ease;
+        border-radius: 999px;
+      }
+
+      .slider:before {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        top: 2px;
+        left: 2px;
+        border-radius: 50%;
+        background: #f8f8f8;
+        transition: transform 0.2s ease;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      }
+
+      .switch-wrap input:checked + .slider {
+        background: rgba(44, 201, 182, 0.72);
+        border-color: var(--accent);
+      }
+
+      .switch-wrap input:checked + .slider:before { transform: translateX(20px); }
+
+      .switch-wrap input:focus-visible + .slider {
+        box-shadow: 0 0 0 2px rgba(44, 201, 182, 0.25);
+      }
+
+      /* ── Status ── */
+      #status {
+        font-size: 12px;
+        color: #d8d8d8;
+        min-height: 16px;
+        padding: 0 2px;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+
+      <div class="hero">
+        <button class="help-btn" id="helpBtn" title="User guide">?</button>
+        <h2 class="title">Oracle Expenses</h2>
+        <p class="subtitle">Automation panel &mdash; v0.1.67</p>
+      </div>
+
+      <!-- Configuration card -->
+      <span class="section-label">Configuration</span>
+      <div class="card">
+        <label class="field-label" for="defaultProject">Default Project</label>
+        <input id="defaultProject" type="text" placeholder="e.g. 00018325 - AWS..." />
+
+        <label class="field-label" for="geminiApiKey" style="margin-top:10px;">Groq API Key <span style="font-weight:400;color:#777">(free)</span></label>
+        <input id="geminiApiKey" type="password" placeholder="gsk_..." />
+        <button class="ai-test-btn" id="testApiKey">Test API Key</button>
+        <p class="ai-hint">Free — no billing needed. Get your key at <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a>. See the <strong>?</strong> guide for setup steps.</p>
+        <div class="ai-log-wrap">
+          <div class="ai-log-label">
+            <span>Last AI run log</span>
+            <button class="ai-log-copy" id="aiLogCopy">Copy</button>
+          </div>
+          <textarea id="aiLog" readonly placeholder="No AI run yet — click Fill with AI on the expense page."></textarea>
+        </div>
+
+        <!-- [DISABLED] Toggles — removed in favour of Fill with AI
+        <div id="toggles">
+          <label class="toggle-item">
+            <span class="toggle-text">Auto-fill Uber fields (Type, Description)</span>
+            <span class="switch-wrap"><input id="autoUber" type="checkbox" /><span class="slider"></span></span>
+          </label>
+          <label class="toggle-item">
+            <span class="toggle-text">Auto-fill Foreign Transaction Fee (Type only)</span>
+            <span class="switch-wrap"><input id="autoForeignFee" type="checkbox" /><span class="slider"></span></span>
+          </label>
+        </div>
+        -->
+      </div>
+
+      <p id="status">Ready</p>
+
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,668 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Oracle Expenses — Installation Guide</title>
+    <style>
+      :root {
+        --bg: #0f1117;
+        --panel: #1c1c1c;
+        --panel-2: #222427;
+        --text: #f4f4f4;
+        --muted: #a0a0a0;
+        --accent: #2cc9b6;
+        --accent-dim: rgba(44,201,182,0.12);
+        --border: #2a2a2a;
+        --tag-bg: rgba(44,201,182,0.15);
+        --tag-text: #2cc9b6;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: "Segoe UI", "Trebuchet MS", Tahoma, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        padding: 40px 20px 80px;
+      }
+
+      .page { max-width: 780px; margin: 0 auto; }
+
+      /* ── Header ── */
+      .header {
+        background: linear-gradient(120deg, rgba(55,68,75,0.88), rgba(28,28,28,0.96));
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 16px;
+        padding: 28px 32px;
+        margin-bottom: 36px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      }
+
+      .header-eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+
+      .header-title {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        margin-bottom: 6px;
+      }
+
+      .header-sub {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* ── Section label ── */
+      .section { margin-bottom: 32px; }
+
+      .section-title {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 12px;
+        padding-left: 2px;
+      }
+
+      /* ── Prereq card ── */
+      .prereq-card {
+        background: linear-gradient(180deg, var(--panel), var(--panel-2));
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .prereq-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 13px;
+        color: #d0d0d0;
+      }
+
+      .prereq-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex-shrink: 0;
+        margin-top: 5px;
+      }
+
+      /* ── Step card ── */
+      .step-card {
+        background: linear-gradient(180deg, var(--panel), var(--panel-2));
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 16px;
+      }
+
+      .step-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 22px 14px;
+      }
+
+      .step-badge {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--accent-dim);
+        border: 1px solid rgba(44,201,182,0.35);
+        color: var(--accent);
+        font-size: 14px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .step-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .step-body {
+        padding: 0 22px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .step-desc {
+        font-size: 13px;
+        color: #c8c8c8;
+        line-height: 1.6;
+      }
+
+      /* ── Illustration wrapper ── */
+      .illustration {
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #2f2f2f;
+        background: #141414;
+        line-height: 0;
+      }
+
+      .illustration svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      /* ── Note / tip ── */
+      .note {
+        background: var(--accent-dim);
+        border-left: 3px solid var(--accent);
+        border-radius: 0 8px 8px 0;
+        padding: 10px 14px;
+        font-size: 12px;
+        color: #c8f5ef;
+      }
+
+      .warning {
+        background: rgba(239,111,111,0.10);
+        border-left: 3px solid #ef6f6f;
+        border-radius: 0 8px 8px 0;
+        padding: 10px 14px;
+        font-size: 12px;
+        color: #f5c4c4;
+      }
+
+      kbd {
+        font-family: "Consolas", "Courier New", monospace;
+        font-size: 11px;
+        background: #2a2a2a;
+        border: 1px solid #404040;
+        border-radius: 4px;
+        padding: 1px 5px;
+        color: var(--accent);
+      }
+
+      strong { color: #ffffff; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+
+      <!-- Header -->
+      <div class="header">
+        <div class="header-eyebrow">Oracle Expenses Extension</div>
+        <div class="header-title">Manual Installation Guide</div>
+        <div class="header-sub">How to load the extension from a local folder in Google Chrome — no Chrome Web Store required.</div>
+      </div>
+
+      <!-- Prerequisites -->
+      <div class="section">
+        <div class="section-title">Before you start</div>
+        <div class="prereq-card">
+          <div class="prereq-item">
+            <div class="prereq-dot"></div>
+            <span>Google Chrome installed (any recent version).</span>
+          </div>
+          <div class="prereq-item">
+            <div class="prereq-dot"></div>
+            <span>The extension folder — containing <kbd>manifest.json</kbd>, <kbd>contentScript.js</kbd>, <kbd>popup.html</kbd>, and the rest of the files — saved somewhere on your computer.</span>
+          </div>
+          <div class="prereq-item">
+            <div class="prereq-dot"></div>
+            <span>No special permissions or admin rights are needed.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Steps -->
+      <div class="section">
+        <div class="section-title">Installation steps</div>
+
+        <!-- Step 1 -->
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-badge">1</div>
+            <div class="step-title">Open the Chrome Extensions page</div>
+          </div>
+          <div class="step-body">
+            <div class="step-desc">
+              Click the address bar in Chrome, type <kbd>chrome://extensions</kbd> and press <kbd>Enter</kbd>.
+              You can also reach it from the Chrome menu → <strong>More tools</strong> → <strong>Extensions</strong>.
+            </div>
+            <div class="illustration">
+              <!-- Browser window with address bar -->
+              <svg viewBox="0 0 680 160" xmlns="http://www.w3.org/2000/svg">
+                <!-- Window background -->
+                <rect width="680" height="160" fill="#1e1e1e"/>
+                <!-- Title bar -->
+                <rect width="680" height="44" fill="#2d2d2d"/>
+                <!-- Window controls -->
+                <circle cx="20" cy="22" r="6" fill="#ff5f57"/>
+                <circle cx="40" cy="22" r="6" fill="#febc2e"/>
+                <circle cx="60" cy="22" r="6" fill="#28c840"/>
+                <!-- Back / forward / refresh icons (simplified) -->
+                <text x="85" y="27" fill="#888" font-size="16" font-family="Arial">‹</text>
+                <text x="102" y="27" fill="#555" font-size="16" font-family="Arial">›</text>
+                <circle cx="127" cy="22" r="7" fill="none" stroke="#666" stroke-width="1.5"/>
+                <path d="M124 19 Q127 15 130 19" fill="none" stroke="#666" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- Address bar — highlighted -->
+                <rect x="148" y="8" width="376" height="28" rx="14" fill="#3a3a3a" stroke="#2cc9b6" stroke-width="1.5"/>
+                <!-- Lock icon -->
+                <rect x="162" y="17" width="7" height="6" rx="1" fill="none" stroke="#888" stroke-width="1.2"/>
+                <rect x="163.5" y="13" width="4" height="5" rx="2" fill="none" stroke="#888" stroke-width="1.2"/>
+                <!-- URL text -->
+                <text x="179" y="26" fill="#c8f5ef" font-size="12" font-family="'Consolas','Courier New',monospace" font-weight="600">chrome://extensions</text>
+                <!-- Cursor blink -->
+                <rect x="298" y="16" width="1.5" height="12" fill="#2cc9b6" opacity="0.9"/>
+                <!-- Extensions icon + more -->
+                <rect x="540" y="10" width="24" height="24" rx="4" fill="#3a3a3a"/>
+                <rect x="545" y="15" width="6" height="6" rx="1" fill="#888"/>
+                <rect x="553" y="15" width="6" height="6" rx="1" fill="#888"/>
+                <rect x="545" y="23" width="6" height="6" rx="1" fill="#888"/>
+                <rect x="553" y="23" width="6" height="6" rx="1" fill="#888"/>
+                <!-- Page area -->
+                <rect y="44" width="680" height="116" fill="#181818"/>
+                <!-- Tab -->
+                <rect x="148" y="0" width="160" height="44" rx="4" fill="#181818"/>
+                <text x="168" y="26" fill="#aaa" font-size="11" font-family="'Segoe UI',Arial">Extensions</text>
+                <!-- Arrow pointing at address bar -->
+                <polygon points="336,85 328,72 344,72" fill="#2cc9b6"/>
+                <line x1="336" y1="72" x2="336" y2="44" stroke="#2cc9b6" stroke-width="2" stroke-dasharray="3,2"/>
+                <text x="336" y="105" text-anchor="middle" fill="#2cc9b6" font-size="11" font-family="'Segoe UI',Arial" font-weight="600">Type here and press Enter</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-badge">2</div>
+            <div class="step-title">Enable Developer Mode</div>
+          </div>
+          <div class="step-body">
+            <div class="step-desc">
+              On the Extensions page, find the <strong>Developer mode</strong> toggle in the
+              top-right corner and switch it <strong>on</strong>. The page will refresh and show
+              three new buttons at the top left.
+            </div>
+            <div class="illustration">
+              <svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="680" height="200" fill="#181818"/>
+                <!-- Top bar of extensions page -->
+                <rect width="680" height="56" fill="#1f1f1f"/>
+                <text x="24" y="36" fill="#e8eaed" font-size="22" font-weight="bold" font-family="'Segoe UI',Arial">Extensions</text>
+                <!-- Search box -->
+                <rect x="260" y="16" width="200" height="26" rx="13" fill="#2a2a2a" stroke="#3a3a3a" stroke-width="1"/>
+                <text x="280" y="33" fill="#666" font-size="12" font-family="'Segoe UI',Arial">Search extensions</text>
+                <!-- Developer mode area - highlighted box -->
+                <rect x="500" y="10" width="168" height="36" rx="8" fill="rgba(44,201,182,0.08)" stroke="#2cc9b6" stroke-width="1.5"/>
+                <text x="512" y="32" fill="#d0d0d0" font-size="12" font-family="'Segoe UI',Arial">Developer mode</text>
+                <!-- Toggle OFF -->
+                <rect x="618" y="19" width="36" height="18" rx="9" fill="#1a73e8"/>
+                <circle cx="645" cy="28" r="7" fill="white"/>
+                <!-- Arrow pointing to toggle -->
+                <polygon points="636,90 628,75 644,75" fill="#2cc9b6"/>
+                <line x1="636" y1="75" x2="636" y2="48" stroke="#2cc9b6" stroke-width="2"/>
+                <!-- Content area preview -->
+                <rect x="24" y="70" width="200" height="110" rx="8" fill="#2a2a2a" stroke="#333" stroke-width="1"/>
+                <rect x="36" y="82" width="50" height="50" rx="6" fill="#333"/>
+                <text x="61" y="112" text-anchor="middle" fill="#888" font-size="20" font-family="Arial">O</text>
+                <text x="100" y="102" fill="#ccc" font-size="12" font-weight="bold" font-family="'Segoe UI',Arial">Oracle Expenses</text>
+                <text x="100" y="118" fill="#888" font-size="10" font-family="'Segoe UI',Arial">Manage and track expenses</text>
+                <rect x="36" y="148" width="50" height="18" rx="4" fill="#1a73e8"/>
+                <text x="61" y="161" text-anchor="middle" fill="white" font-size="10" font-family="'Segoe UI',Arial">Details</text>
+                <text x="510" y="100" text-anchor="middle" fill="#2cc9b6" font-size="11" font-family="'Segoe UI',Arial" font-weight="600">Click to enable</text>
+              </svg>
+            </div>
+            <div class="note">
+              Developer mode must stay <strong>on</strong> for the extension to remain loaded.
+              If you turn it off, the extension will be disabled.
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-badge">3</div>
+            <div class="step-title">Click "Load unpacked"</div>
+          </div>
+          <div class="step-body">
+            <div class="step-desc">
+              After enabling Developer mode, three buttons appear at the top-left of the page.
+              Click <strong>Load unpacked</strong> — this opens a folder picker dialog.
+            </div>
+            <div class="illustration">
+              <svg viewBox="0 0 680 170" xmlns="http://www.w3.org/2000/svg">
+                <rect width="680" height="170" fill="#181818"/>
+                <rect width="680" height="56" fill="#1f1f1f"/>
+                <text x="24" y="36" fill="#e8eaed" font-size="22" font-weight="bold" font-family="'Segoe UI',Arial">Extensions</text>
+                <!-- Three developer buttons -->
+                <!-- Load unpacked — highlighted -->
+                <rect x="220" y="14" width="120" height="28" rx="14" fill="#2cc9b6" stroke="none"/>
+                <text x="280" y="32" text-anchor="middle" fill="#032622" font-size="12" font-weight="700" font-family="'Segoe UI',Arial">Load unpacked</text>
+                <!-- Pack extension -->
+                <rect x="350" y="14" width="118" height="28" rx="14" fill="none" stroke="#3a3a3a" stroke-width="1.5"/>
+                <text x="409" y="32" text-anchor="middle" fill="#999" font-size="12" font-family="'Segoe UI',Arial">Pack extension</text>
+                <!-- Update -->
+                <rect x="478" y="14" width="72" height="28" rx="14" fill="none" stroke="#3a3a3a" stroke-width="1.5"/>
+                <text x="514" y="32" text-anchor="middle" fill="#999" font-size="12" font-family="'Segoe UI',Arial">Update</text>
+                <!-- Arrow -->
+                <polygon points="280,110 272,94 288,94" fill="#2cc9b6"/>
+                <line x1="280" y1="94" x2="280" y2="44" stroke="#2cc9b6" stroke-width="2"/>
+                <text x="280" y="130" text-anchor="middle" fill="#2cc9b6" font-size="11" font-family="'Segoe UI',Arial" font-weight="600">Click this button</text>
+                <!-- Dev mode toggle (already on) -->
+                <text x="556" y="32" fill="#aaa" font-size="12" font-family="'Segoe UI',Arial">Developer mode</text>
+                <rect x="628" y="19" width="36" height="18" rx="9" fill="#1a73e8"/>
+                <circle cx="655" cy="28" r="7" fill="white"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-badge">4</div>
+            <div class="step-title">Select the extension folder</div>
+          </div>
+          <div class="step-body">
+            <div class="step-desc">
+              A system folder picker will open. Navigate to the folder that contains the extension files
+              — the folder that has <kbd>manifest.json</kbd> inside it. Select that folder
+              (do <strong>not</strong> go inside it) and click <strong>Select Folder</strong>.
+            </div>
+            <div class="illustration">
+              <svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg">
+                <rect width="680" height="260" fill="#181818"/>
+                <!-- Dialog shadow -->
+                <rect x="80" y="20" width="520" height="220" rx="10" fill="#111" opacity="0.5"/>
+                <!-- Dialog box -->
+                <rect x="74" y="14" width="520" height="220" rx="10" fill="#2a2a2a" stroke="#3a3a3a" stroke-width="1"/>
+                <!-- Dialog title bar -->
+                <rect x="74" y="14" width="520" height="36" rx="10" fill="#333"/>
+                <rect x="74" y="34" width="520" height="16" fill="#333"/>
+                <text x="334" y="37" text-anchor="middle" fill="#ddd" font-size="13" font-weight="600" font-family="'Segoe UI',Arial">Select the extension folder</text>
+                <!-- Close button -->
+                <text x="574" y="37" fill="#888" font-size="16" font-family="Arial">✕</text>
+                <!-- Sidebar -->
+                <rect x="74" y="50" width="120" height="184" fill="#252525"/>
+                <!-- Sidebar items -->
+                <text x="90" y="74" fill="#aaa" font-size="11" font-family="'Segoe UI',Arial">Desktop</text>
+                <text x="90" y="94" fill="#aaa" font-size="11" font-family="'Segoe UI',Arial">Downloads</text>
+                <text x="90" y="114" fill="#aaa" font-size="11" font-family="'Segoe UI',Arial">Documents</text>
+                <text x="90" y="134" fill="#aaa" font-size="11" font-family="'Segoe UI',Arial">This PC</text>
+                <!-- Main area -->
+                <rect x="194" y="50" width="400" height="184" fill="#222"/>
+                <!-- Path bar -->
+                <rect x="194" y="50" width="400" height="28" fill="#2a2a2a"/>
+                <text x="206" y="68" fill="#888" font-size="11" font-family="'Segoe UI',Arial">Desktop  ›</text>
+                <!-- Folder items -->
+                <!-- Other folder (not selected) -->
+                <rect x="210" y="88" width="80" height="70" rx="4" fill="#2e2e2e"/>
+                <text x="250" y="122" text-anchor="middle" fill="#888" font-size="28" font-family="Arial">📁</text>
+                <text x="250" y="148" text-anchor="middle" fill="#888" font-size="10" font-family="'Segoe UI',Arial">Other stuff</text>
+                <!-- Extension folder (selected/highlighted) -->
+                <rect x="306" y="88" width="90" height="70" rx="4" fill="rgba(44,201,182,0.15)" stroke="#2cc9b6" stroke-width="1.5"/>
+                <text x="351" y="122" text-anchor="middle" fill="#2cc9b6" font-size="28" font-family="Arial">📁</text>
+                <text x="351" y="142" text-anchor="middle" fill="#2cc9b6" font-size="10" font-weight="600" font-family="'Segoe UI',Arial">Extension oracle</text>
+                <text x="351" y="154" text-anchor="middle" fill="#2cc9b6" font-size="10" font-weight="600" font-family="'Segoe UI',Arial">expenses</text>
+                <!-- Another folder -->
+                <rect x="412" y="88" width="80" height="70" rx="4" fill="#2e2e2e"/>
+                <text x="452" y="122" text-anchor="middle" fill="#888" font-size="28" font-family="Arial">📁</text>
+                <text x="452" y="148" text-anchor="middle" fill="#888" font-size="10" font-family="'Segoe UI',Arial">Projects</text>
+                <!-- Bottom bar -->
+                <rect x="194" y="196" width="400" height="38" fill="#2a2a2a"/>
+                <rect x="466" y="204" width="112" height="24" rx="5" fill="#2cc9b6"/>
+                <text x="522" y="220" text-anchor="middle" fill="#032622" font-size="12" font-weight="700" font-family="'Segoe UI',Arial">Select Folder</text>
+                <rect x="348" y="204" width="108" height="24" rx="5" fill="#333" stroke="#444" stroke-width="1"/>
+                <text x="402" y="220" text-anchor="middle" fill="#aaa" font-size="12" font-family="'Segoe UI',Arial">Cancel</text>
+              </svg>
+            </div>
+            <div class="warning">
+              Select the <strong>folder itself</strong>, not any file inside it.
+              The folder must contain <kbd>manifest.json</kbd> at its root.
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-badge">5</div>
+            <div class="step-title">Confirm the extension is installed</div>
+          </div>
+          <div class="step-body">
+            <div class="step-desc">
+              Chrome will return to the Extensions page and you should see the
+              <strong>Oracle Expenses</strong> card appear. Make sure the toggle on its card
+              is switched <strong>on</strong> (blue).
+            </div>
+            <div class="illustration">
+              <svg viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg">
+                <rect width="680" height="180" fill="#181818"/>
+                <rect width="680" height="44" fill="#1f1f1f"/>
+                <text x="24" y="30" fill="#e8eaed" font-size="20" font-weight="bold" font-family="'Segoe UI',Arial">Extensions</text>
+                <!-- Extension card - highlighted -->
+                <rect x="24" y="56" width="300" height="108" rx="10" fill="#242424" stroke="#2cc9b6" stroke-width="1.5"/>
+                <!-- Card header row -->
+                <rect x="38" y="70" width="36" height="36" rx="6" fill="#1a1a1a" stroke="#333" stroke-width="1"/>
+                <!-- O icon in card -->
+                <text x="56" y="95" text-anchor="middle" fill="#fff" font-size="20" font-weight="bold" font-family="Arial">O</text>
+                <text x="85" y="85" fill="#e8eaed" font-size="13" font-weight="700" font-family="'Segoe UI',Arial">Oracle Expenses</text>
+                <text x="85" y="100" fill="#888" font-size="11" font-family="'Segoe UI',Arial">Manage and track expenses</text>
+                <!-- ID -->
+                <text x="38" y="126" fill="#666" font-size="10" font-family="'Consolas','Courier New',monospace">ID: abcdef1234567890</text>
+                <!-- Enabled toggle -->
+                <text x="38" y="150" fill="#aaa" font-size="11" font-family="'Segoe UI',Arial">Enabled</text>
+                <rect x="90" y="139" width="36" height="18" rx="9" fill="#1a73e8"/>
+                <circle cx="117" cy="148" r="7" fill="white"/>
+                <!-- Details / Remove buttons -->
+                <text x="170" y="150" fill="#7aa7e8" font-size="11" font-family="'Segoe UI',Arial">Details</text>
+                <text x="218" y="150" fill="#7aa7e8" font-size="11" font-family="'Segoe UI',Arial">Remove</text>
+                <!-- Green check badge -->
+                <circle cx="302" cy="68" r="14" fill="#1c3a2e" stroke="#2cc9b6" stroke-width="1.5"/>
+                <text x="302" y="74" text-anchor="middle" fill="#2cc9b6" font-size="16" font-family="Arial">✓</text>
+                <!-- Arrow -->
+                <polygon points="174,155 166,140 182,140" fill="none"/>
+                <text x="400" y="100" fill="#2cc9b6" font-size="12" font-family="'Segoe UI',Arial" font-weight="600">Extension installed</text>
+                <text x="400" y="118" fill="#888" font-size="11" font-family="'Segoe UI',Arial">Toggle should be blue (on)</text>
+                <line x1="336" y1="108" x2="390" y2="108" stroke="#2cc9b6" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <polygon points="390,104 398,108 390,112" fill="#2cc9b6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-badge">6</div>
+            <div class="step-title">Pin the extension to the toolbar</div>
+          </div>
+          <div class="step-body">
+            <div class="step-desc">
+              Click the <strong>puzzle piece</strong> icon in the Chrome toolbar to open the
+              extensions panel. Find <strong>Oracle Expenses</strong> in the list and click the
+              <strong>pin icon</strong> next to it so it always appears in your toolbar.
+            </div>
+            <div class="illustration">
+              <svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="680" height="200" fill="#1e1e1e"/>
+                <!-- Browser top bar -->
+                <rect width="680" height="44" fill="#2d2d2d"/>
+                <circle cx="20" cy="22" r="6" fill="#ff5f57"/>
+                <circle cx="40" cy="22" r="6" fill="#febc2e"/>
+                <circle cx="60" cy="22" r="6" fill="#28c840"/>
+                <!-- Address bar -->
+                <rect x="148" y="8" width="376" height="28" rx="14" fill="#3a3a3a"/>
+                <text x="336" y="26" text-anchor="middle" fill="#888" font-size="12" font-family="'Segoe UI',Arial">oracle.com/...</text>
+                <!-- Toolbar icons -->
+                <!-- Puzzle piece icon — highlighted -->
+                <rect x="546" y="8" width="28" height="28" rx="5" fill="rgba(44,201,182,0.18)" stroke="#2cc9b6" stroke-width="1.5"/>
+                <text x="560" y="28" text-anchor="middle" fill="#2cc9b6" font-size="16" font-family="Arial">🧩</text>
+                <!-- Dropdown panel -->
+                <rect x="430" y="44" width="230" height="150" rx="8" fill="#2a2a2a" stroke="#3a3a3a" stroke-width="1"/>
+                <text x="445" y="68" fill="#e8eaed" font-size="13" font-weight="700" font-family="'Segoe UI',Arial">Extensions</text>
+                <!-- Manage link -->
+                <text x="580" y="68" fill="#7aa7e8" font-size="11" font-family="'Segoe UI',Arial">Manage</text>
+                <!-- Divider -->
+                <line x1="430" y1="76" x2="660" y2="76" stroke="#333" stroke-width="1"/>
+                <!-- Extension row — highlighted -->
+                <rect x="430" y="80" width="230" height="40" fill="rgba(44,201,182,0.07)"/>
+                <!-- O icon -->
+                <rect x="442" y="88" width="24" height="24" rx="4" fill="#1a1a1a"/>
+                <text x="454" y="105" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold" font-family="Arial">O</text>
+                <!-- Name -->
+                <text x="474" y="102" fill="#e8eaed" font-size="12" font-family="'Segoe UI',Arial">Oracle Expenses</text>
+                <!-- Pin icon — highlighted -->
+                <rect x="614" y="88" width="24" height="24" rx="4" fill="rgba(44,201,182,0.2)" stroke="#2cc9b6" stroke-width="1"/>
+                <text x="626" y="105" text-anchor="middle" fill="#2cc9b6" font-size="13" font-family="Arial">📌</text>
+                <!-- Another extension (dimmed) -->
+                <rect x="442" y="128" width="24" height="24" rx="4" fill="#2e2e2e"/>
+                <text x="474" y="142" fill="#666" font-size="12" font-family="'Segoe UI',Arial">Other extension</text>
+                <rect x="614" y="128" width="24" height="24" rx="4" fill="#2e2e2e"/>
+                <text x="626" y="145" text-anchor="middle" fill="#555" font-size="13" font-family="Arial">📌</text>
+                <!-- Arrow to pin -->
+                <polygon points="626,172 618,157 634,157" fill="#2cc9b6"/>
+                <line x1="626" y1="157" x2="626" y2="114" stroke="#2cc9b6" stroke-width="2"/>
+                <text x="626" y="186" text-anchor="middle" fill="#2cc9b6" font-size="11" font-family="'Segoe UI',Arial" font-weight="600">Click to pin</text>
+              </svg>
+            </div>
+            <div class="note">
+              Once pinned, the <strong>O</strong> icon will appear in your Chrome toolbar.
+              Click it on any Oracle HCM page to open the configuration popup.
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 7 -->
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-badge">7</div>
+            <div class="step-title">Set up Fill with AI — get your free Groq key</div>
+          </div>
+          <div class="step-body">
+            <div class="step-desc">
+              <strong>Fill with AI</strong> is the extension's primary feature — it classifies the expense
+              type and writes a description in one click. It requires a free API key from Groq
+              (no credit card, no billing). Do this right after installation so you're ready to use it immediately.
+            </div>
+            <div class="step-desc">
+              <strong>1.</strong> Go to <kbd>console.groq.com</kbd> and sign up for a free account
+              (Google or GitHub login works — no form to fill).<br><br>
+              <strong>2.</strong> Click <strong>API Keys</strong> in the left sidebar, then
+              <strong>Create API Key</strong>. Give it any name (e.g. <em>Oracle Extension</em>) and click <strong>Submit</strong>.<br><br>
+              <strong>3.</strong> Copy the key shown — it starts with <kbd>gsk_</kbd>.
+              <strong>You will only see it once</strong>, so copy it before closing the dialog.
+            </div>
+            <div class="illustration">
+              <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+                <rect width="680" height="220" fill="#181818"/>
+                <!-- Popup outline -->
+                <rect x="200" y="16" width="280" height="190" rx="12" fill="#1c1c1c" stroke="#323232" stroke-width="1.5"/>
+                <!-- Hero bar -->
+                <rect x="200" y="16" width="280" height="46" rx="12" fill="rgba(55,68,75,0.88)"/>
+                <rect x="200" y="44" width="280" height="18" fill="rgba(55,68,75,0.88)"/>
+                <text x="220" y="38" fill="#f4f4f4" font-size="13" font-weight="700" font-family="'Segoe UI',Arial">Oracle Expenses</text>
+                <text x="220" y="54" fill="#b9b9b9" font-size="10" font-family="'Segoe UI',Arial">Automation panel</text>
+                <!-- ? button -->
+                <circle cx="462" cy="31" r="10" fill="#232323" stroke="#3a3a3a" stroke-width="1"/>
+                <text x="462" y="36" text-anchor="middle" fill="#b9b9b9" font-size="11" font-weight="700" font-family="Arial">?</text>
+                <!-- Config card -->
+                <rect x="212" y="72" width="256" height="120" rx="10" fill="#222427" stroke="#323232" stroke-width="1"/>
+                <!-- Default project label + field -->
+                <text x="222" y="90" fill="#b9b9b9" font-size="10" font-family="'Segoe UI',Arial">Default Project</text>
+                <rect x="222" y="94" width="236" height="22" rx="6" fill="#171717" stroke="#3d3d3d" stroke-width="1"/>
+                <text x="230" y="109" fill="#909090" font-size="10" font-family="'Segoe UI',Arial">e.g. 00018325 - AWS...</text>
+                <!-- API key label + field — highlighted -->
+                <text x="222" y="130" fill="#b9b9b9" font-size="10" font-family="'Segoe UI',Arial">Groq API Key</text>
+                <rect x="222" y="134" width="236" height="22" rx="6" fill="#171717" stroke="#2cc9b6" stroke-width="1.5"/>
+                <text x="230" y="149" fill="#909090" font-size="10" font-family="'Consolas','Courier New',monospace">gsk_••••••••••••••••••••••</text>
+                <!-- Test button -->
+                <rect x="222" y="162" width="236" height="22" rx="6" fill="#2a2a2a" stroke="#2cc9b6" stroke-width="1"/>
+                <text x="340" y="177" text-anchor="middle" fill="#2cc9b6" font-size="10" font-weight="600" font-family="'Segoe UI',Arial">Test API Key</text>
+                <!-- Arrow pointing at API key field -->
+                <polygon points="540,147 556,139 556,155" fill="#2cc9b6"/>
+                <line x1="556" y1="147" x2="600" y2="147" stroke="#2cc9b6" stroke-width="2"/>
+                <text x="606" y="138" fill="#2cc9b6" font-size="11" font-weight="600" font-family="'Segoe UI',Arial">Paste your</text>
+                <text x="606" y="152" fill="#2cc9b6" font-size="11" font-weight="600" font-family="'Segoe UI',Arial">gsk_ key here</text>
+                <!-- Arrow pointing at test button -->
+                <polygon points="540,173 556,165 556,181" fill="#a0a0a0"/>
+                <line x1="556" y1="173" x2="600" y2="173" stroke="#a0a0a0" stroke-width="1.5"/>
+                <text x="606" y="178" fill="#a0a0a0" font-size="10" font-family="'Segoe UI',Arial">then test it</text>
+              </svg>
+            </div>
+            <div class="note">
+              Groq's free plan allows 14,400 requests per day — far more than enough for daily expense use.
+              No billing setup is required at any point.
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 8 -->
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-badge">8</div>
+            <div class="step-title">Set your default project code (recommended)</div>
+          </div>
+          <div class="step-body">
+            <div class="step-desc">
+              Click the <strong>O</strong> icon in the toolbar to open the popup. Type your project
+              code into the <strong>Default Project</strong> field — it saves automatically as you type.
+            </div>
+            <div class="step-desc">
+              Once set, the extension will automatically fill the Project field every time you open
+              an expense detail page, and again at the end of every <strong>Fill with AI</strong> run.
+              The field is never overwritten if it already has a value.
+            </div>
+            <div class="note">
+              Not sure of your project code? Check with your manager or look it up in a previously
+              submitted expense report. You can change it in the popup at any time.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- After install -->
+      <div class="section">
+        <div class="section-title">You're all set</div>
+        <div class="prereq-card">
+          <div class="prereq-item">
+            <div class="prereq-dot"></div>
+            <span>Navigate to any <kbd>*.oraclecloud.com</kbd> expense page. The extension injects its toolbar buttons automatically — no refresh needed after a fresh install.</span>
+          </div>
+          <div class="prereq-item">
+            <div class="prereq-dot"></div>
+            <span>On an expense detail page, click <strong>Fill with AI</strong> — it will classify the type, write a description, and set the project code in one click.</span>
+          </div>
+          <div class="prereq-item">
+            <div class="prereq-dot"></div>
+            <span>Click <strong>?</strong> in the popup at any time to open the full user guide with details on every feature.</span>
+          </div>
+          <div class="prereq-item">
+            <div class="prereq-dot"></div>
+            <span>If you update the extension files, return to <kbd>chrome://extensions</kbd> and click the <strong>refresh icon</strong> on the Oracle Expenses card to reload the latest version. Then refresh any open Oracle tabs.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </body>
+</html>

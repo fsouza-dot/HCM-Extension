@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Extension Options</title>
+    <style>body{font-family:Arial,Helvetica,sans-serif;padding:12px}label{display:block;margin-top:8px}</style>
+  </head>
+  <body>
+    <h2>Options</h2>
+    <label>
+      Default project
+      <input id="defaultProject" type="text" style="width:100%;box-sizing:border-box;margin-top:6px" />
+    </label>
+    <label style="margin-top:16px">
+      Groq API Key <small style="font-weight:normal;color:#555">(free — <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a>)</small>
+      <input id="geminiApiKey" type="password" placeholder="gsk_..." style="width:100%;box-sizing:border-box;margin-top:6px;font-family:monospace" />
+    </label>
+    <button id="save">Save</button>
+    <p id="msg"></p>
+    <script>
+      const input = document.getElementById('defaultProject');
+      const geminiInput = document.getElementById('geminiApiKey');
+      const msg = document.getElementById('msg');
+      document.getElementById('save').addEventListener('click', async () => {
+        await chrome.storage.local.set({defaultProject: input.value, groqApiKey: geminiInput.value.trim()});
+        msg.textContent = 'Saved';
+      });
+      (async ()=>{
+        const data = await chrome.storage.local.get(['defaultProject', 'groqApiKey', 'geminiApiKey']);
+        if (data.defaultProject) input.value = data.defaultProject;
+        geminiInput.value = data.groqApiKey || data.geminiApiKey || '';
+      })();
+    </script>
+  </body>
+</html>

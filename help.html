@@ -1,0 +1,600 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Oracle Expenses — User Guide</title>
+    <style>
+      :root {
+        --bg: #0f1117;
+        --panel: #1c1c1c;
+        --panel-2: #222427;
+        --text: #f4f4f4;
+        --muted: #a0a0a0;
+        --accent: #2cc9b6;
+        --accent-dim: rgba(44,201,182,0.12);
+        --border: #2a2a2a;
+        --tag-bg: rgba(44,201,182,0.15);
+        --tag-text: #2cc9b6;
+        --warning-bg: rgba(239,111,111,0.10);
+        --warning-text: #ef6f6f;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: "Segoe UI", "Trebuchet MS", Tahoma, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        padding: 40px 20px 60px;
+      }
+
+      .page { max-width: 740px; margin: 0 auto; }
+
+      /* ── Header ── */
+      .header {
+        background: linear-gradient(120deg, rgba(55,68,75,0.88), rgba(28,28,28,0.96));
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 16px;
+        padding: 28px 32px;
+        margin-bottom: 32px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      }
+      .header-title { font-size: 24px; font-weight: 700; letter-spacing: 0.3px; margin-bottom: 4px; }
+      .header-sub { font-size: 13px; color: var(--muted); }
+      .header-sub span { color: var(--accent); font-weight: 600; }
+
+      /* ── Section ── */
+      .section { margin-bottom: 28px; }
+      .section-title {
+        font-size: 11px; font-weight: 700; letter-spacing: 1px;
+        text-transform: uppercase; color: var(--muted);
+        margin-bottom: 10px; padding-left: 2px;
+      }
+
+      /* ── Cards ── */
+      .card {
+        background: linear-gradient(180deg, var(--panel), var(--panel-2));
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 10px;
+      }
+      .feature { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+      .feature:last-child { border-bottom: none; }
+
+      .feature-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+      .feature-name { font-size: 14px; font-weight: 700; color: var(--text); }
+
+      .tag {
+        font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+        text-transform: uppercase; padding: 2px 7px; border-radius: 999px;
+        background: var(--tag-bg); color: var(--tag-text); white-space: nowrap;
+      }
+      .tag.page  { background: rgba(150,120,255,0.14); color: #b89eff; }
+      .tag.setup { background: rgba(255,195,50,0.13);  color: #f5c842; }
+      .tag.new   { background: rgba(44,201,182,0.22);  color: #2cc9b6; }
+
+      .feature-desc { font-size: 13px; color: #c8c8c8; line-height: 1.55; }
+      .feature-desc + .feature-steps { margin-top: 10px; }
+
+      .feature-steps {
+        list-style: none; display: flex; flex-direction: column;
+        gap: 5px; margin-top: 10px;
+      }
+      .feature-steps li { font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; }
+      .step-num {
+        background: rgba(44,201,182,0.18); color: var(--accent);
+        font-size: 10px; font-weight: 700; border-radius: 50%;
+        width: 18px; height: 18px; display: flex; align-items: center;
+        justify-content: center; flex-shrink: 0; margin-top: 1px;
+      }
+
+      .note {
+        background: var(--accent-dim); border-left: 3px solid var(--accent);
+        border-radius: 0 8px 8px 0; padding: 10px 14px;
+        font-size: 12px; color: #c8f5ef; margin-top: 10px;
+      }
+      .warning {
+        background: var(--warning-bg); border-left: 3px solid var(--warning-text);
+        border-radius: 0 8px 8px 0; padding: 10px 14px;
+        font-size: 12px; color: #f5c4c4; margin-top: 10px;
+      }
+
+      kbd {
+        font-family: "Consolas", "Courier New", monospace; font-size: 11px;
+        background: #2a2a2a; border: 1px solid #404040; border-radius: 4px;
+        padding: 1px 5px; color: var(--accent);
+      }
+
+      /* ── Summary table ── */
+      .summary-table {
+        width: 100%; border-collapse: collapse;
+        font-size: 13px; margin-bottom: 0;
+      }
+      .summary-table thead tr {
+        background: rgba(255,255,255,0.04);
+        border-bottom: 1px solid #333;
+      }
+      .summary-table th {
+        text-align: left; padding: 9px 14px;
+        font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
+        text-transform: uppercase; color: var(--muted);
+      }
+      .summary-table td {
+        padding: 9px 14px; vertical-align: top;
+        border-bottom: 1px solid #222; color: #c8c8c8;
+        line-height: 1.45;
+      }
+      .summary-table tr:last-child td { border-bottom: none; }
+      .summary-table tr:hover td { background: rgba(255,255,255,0.025); }
+      .summary-table a {
+        color: var(--accent); text-decoration: none; font-weight: 600;
+      }
+      .summary-table a:hover { text-decoration: underline; }
+      .summary-table .where {
+        white-space: nowrap; font-size: 11px;
+        color: var(--muted);
+      }
+
+      .location-bar {
+        display: flex; align-items: center; gap: 6px;
+        margin-top: 8px; font-size: 11px; color: var(--muted);
+      }
+      .location-bar .loc {
+        background: #252525; border: 1px solid #333; border-radius: 6px;
+        padding: 2px 8px; font-weight: 600; color: #d0d0d0;
+      }
+      .arrow { color: #444; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+
+      <div class="header">
+        <div class="header-title">Oracle Expenses — User Guide</div>
+        <div class="header-sub">
+          Chrome extension for automating Oracle HCM expense workflows &nbsp;&middot;&nbsp;
+          <span>v0.1.66</span>
+        </div>
+      </div>
+
+      <!-- FEATURE SUMMARY TABLE -->
+      <div class="section">
+        <div class="section-title">Feature summary</div>
+        <div class="card" style="overflow:hidden;">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Where</th>
+                <th>What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="#fill-with-ai">Fill with AI</a></td>
+                <td class="where">Expense detail</td>
+                <td>Classifies expense type, writes description, and sets project — one click.</td>
+              </tr>
+              <tr>
+                <td><a href="#default-project">Default Project</a></td>
+                <td class="where">Popup</td>
+                <td>Applied automatically on page load and after Fill with AI, if the field is empty.</td>
+              </tr>
+              <tr>
+                <td><a href="#select-by-month">Select by Month</a></td>
+                <td class="where">Expense list</td>
+                <td>Loads and selects all expenses for a given month automatically.</td>
+              </tr>
+              <tr>
+                <td><a href="#load-all-items">Load All Items</a></td>
+                <td class="where">Expense list</td>
+                <td>Keeps clicking "Load More" until every expense is visible on screen.</td>
+              </tr>
+              <tr>
+                <td><a href="#view-only-missing">View Only Missing</a></td>
+                <td class="where">Expense list &amp; Report</td>
+                <td>Hides expenses that do not have missing required fields, so you can focus on what still needs attention.</td>
+              </tr>
+              <tr>
+                <td><a href="#search-expenses">Search Expenses</a></td>
+                <td class="where">Expense list &amp; Report</td>
+                <td>Filters expenses in real time as you type — matches merchant, location, or description.</td>
+              </tr>
+              <tr>
+                <td><a href="#groq-api-key">Groq API Key</a></td>
+                <td class="where">Popup</td>
+                <td>Free AI key required for Fill with AI. Saved automatically.</td>
+              </tr>
+              <tr>
+                <td><a href="#test-api-key">Test API Key</a></td>
+                <td class="where">Popup</td>
+                <td>Validates the saved key and shows a clear error if it fails.</td>
+              </tr>
+              <tr>
+                <td><a href="#ai-log">Last AI Run Log</a></td>
+                <td class="where">Popup</td>
+                <td>Copyable log of every Fill with AI run for troubleshooting.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- HOW IT WORKS -->
+      <div class="section">
+        <div class="section-title">How it works</div>
+        <div class="card">
+          <div class="feature">
+            <div class="feature-desc">
+              The extension injects action buttons directly into Oracle HCM's expense pages and
+              provides a configuration popup from the Chrome toolbar icon. The primary feature is
+              <strong>Fill with AI</strong>, which reads all visible expense fields, calls an AI
+              model to classify the expense type and write a description, and then applies your
+              project code from the popup configuration — all in one click.
+            </div>
+            <div class="note">
+              The extension only activates on <kbd>*.oraclecloud.com</kbd> pages.
+              After reloading the extension, refresh the Oracle tab before using it.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POPUP -->
+      <div class="section">
+        <div class="section-title">Popup — Configuration</div>
+        <div class="card">
+
+          <div class="feature" id="default-project">
+            <div class="feature-header">
+              <span class="feature-name">Default Project</span>
+              <span class="tag">Popup</span>
+            </div>
+            <div class="feature-desc">
+              Save a project code that will be applied automatically in two ways:
+              <ul style="margin-top:6px;padding-left:18px;display:flex;flex-direction:column;gap:4px;">
+                <li><strong>On page load</strong> — as soon as you open an expense detail page, the extension fills the Project field if it is empty.</li>
+                <li><strong>After Fill with AI</strong> — the project code is also applied at the end of an AI classification run.</li>
+              </ul>
+              The field is never overwritten if it already has a value. Changes to the setting are saved automatically as you type.
+            </div>
+            <div class="location-bar">
+              <span class="loc">Popup</span><span class="arrow">›</span>
+              <span class="loc">Default Project</span>
+            </div>
+          </div>
+
+          <div class="feature" id="groq-api-key">
+            <div class="feature-header">
+              <span class="feature-name">Groq API Key</span>
+              <span class="tag setup">Setup</span>
+            </div>
+            <div class="feature-desc">
+              Required for <strong>Fill with AI</strong>. Groq is completely free — no credit card
+              or billing setup needed. The key starts with <kbd>gsk_</kbd>.
+            </div>
+            <ul class="feature-steps">
+              <li><span class="step-num">1</span>Get a free key at <strong>console.groq.com/keys</strong>.</li>
+              <li><span class="step-num">2</span>Paste it into the <em>Groq API Key</em> field in the popup. It saves automatically.</li>
+              <li><span class="step-num">3</span>Click <strong>Test API Key</strong> to verify it works before using Fill with AI.</li>
+            </ul>
+            <div class="note">
+              Step-by-step setup instructions: <a href="#get-api-key" style="color:var(--accent);font-weight:600;">Getting an API Key</a> at the bottom of this page.
+            </div>
+            <div class="location-bar">
+              <span class="loc">Popup</span><span class="arrow">›</span>
+              <span class="loc">Groq API Key</span>
+            </div>
+          </div>
+
+          <div class="feature" id="test-api-key">
+            <div class="feature-header">
+              <span class="feature-name">Test API Key</span>
+              <span class="tag">Popup</span>
+            </div>
+            <div class="feature-desc">
+              Sends a minimal test request to the AI provider using the key currently in the field.
+              Shows <em>Key is valid!</em> in green on success, or the exact error from the provider
+              in red if the key is rejected — making it easy to diagnose issues without running
+              a full expense classification.
+            </div>
+            <div class="location-bar">
+              <span class="loc">Popup</span><span class="arrow">›</span>
+              <span class="loc">Test API Key button</span>
+            </div>
+          </div>
+
+          <div class="feature" id="ai-log">
+            <div class="feature-header">
+              <span class="feature-name">Last AI Run Log</span>
+              <span class="tag">Popup</span>
+            </div>
+            <div class="feature-desc">
+              After every <strong>Fill with AI</strong> run, the full log is saved and displayed
+              here — including the data collected from the page, the raw AI response, which type
+              was matched, and any errors. Use the <strong>Copy</strong> button to copy the entire
+              log to clipboard for troubleshooting.
+            </div>
+            <div class="location-bar">
+              <span class="loc">Popup</span><span class="arrow">›</span>
+              <span class="loc">Last AI run log</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ON-PAGE BUTTONS — EXPENSE DETAIL -->
+      <div class="section">
+        <div class="section-title">On-page buttons — Expense detail</div>
+        <div class="card">
+
+          <div class="feature" id="fill-with-ai">
+            <div class="feature-header">
+              <span class="feature-name">Fill with AI</span>
+              <span class="tag new">New</span>
+              <span class="tag page">On-page</span>
+            </div>
+            <div class="feature-desc">
+              The primary action on an open expense. Reads the merchant name, existing description,
+              amount, date, <strong>expense location</strong>, and all available expense type options,
+              then asks the AI to classify the expense and write a short description. After getting
+              the response, it applies all three fields in sequence:
+            </div>
+            <ul class="feature-steps">
+              <li><span class="step-num">1</span>Open any expense record in Oracle HCM.</li>
+              <li><span class="step-num">2</span>Click <strong>Fill with AI</strong> in the page toolbar.</li>
+              <li><span class="step-num">3</span><strong>Expense Type</strong> is set based on AI classification.</li>
+              <li><span class="step-num">4</span>The extension waits 1.2 s for Oracle to finish re-rendering after the type change.</li>
+              <li><span class="step-num">5</span><strong>Description</strong> is set to a short AI-generated line (e.g. <em>"Uber ride to client office"</em>).</li>
+              <li><span class="step-num">6</span><strong>Project</strong> is set to your saved Default Project code.</li>
+            </ul>
+            <div class="warning">
+              After changing the expense Type, Oracle may clear other fields as part of its
+              internal re-render (PPR). The extension waits for this to settle and monitors
+              the Description field for up to 15 seconds, re-filling it if Oracle clears it.
+            </div>
+            <div class="note">
+              <strong>Location-aware meal classification</strong> — the AI uses the Expense Location
+              field to decide between domestic and abroad meal types. Meals at a US location are
+              never classified as "Meal - Abroad".
+            </div>
+            <div class="note">
+              If the AI response does not match any available expense type exactly, the log
+              in the popup shows the raw AI response so you can see what it returned.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ON-PAGE BUTTONS — EXPENSE LIST -->
+      <div class="section">
+        <div class="section-title">On-page buttons — Expense list</div>
+        <div class="card">
+
+          <div class="feature" id="select-by-month">
+            <div class="feature-header">
+              <span class="feature-name">Select by Month</span>
+              <span class="tag new">New</span>
+              <span class="tag page">On-page</span>
+            </div>
+            <div class="feature-desc">
+              Prompts for a month number (1–12), then intelligently loads and selects all expenses
+              for that month. Each load batch brings in 16 items.
+            </div>
+            <ul class="feature-steps">
+              <li><span class="step-num">1</span>Click <strong>Select by Month</strong> in the expense list toolbar.</li>
+              <li><span class="step-num">2</span>Enter a month number — e.g. <kbd>3</kbd> for March. No year needed.</li>
+              <li><span class="step-num">3</span><strong>Phase 1 — Search:</strong> if no expenses for that month are visible, loads batches of 16 until at least one is found.</li>
+              <li><span class="step-num">4</span><strong>Phase 2 — Complete:</strong> if the last visible expense is still from that month, keeps loading — there may be more just below the cutoff.</li>
+              <li><span class="step-num">5</span><strong>Phase 3 — Select:</strong> ticks the checkbox on every matching expense.</li>
+            </ul>
+            <div class="note">
+              The overlay shows which phase and batch is active throughout. If no expenses exist
+              for the chosen month after exhausting all available items, a "0 found" message is shown.
+            </div>
+          </div>
+
+          <div class="feature" id="load-all-items">
+            <div class="feature-header">
+              <span class="feature-name">Load All Items</span>
+              <span class="tag page">On-page</span>
+            </div>
+            <div class="feature-desc">
+              Repeatedly clicks Oracle's "Load More Items" paginator until every expense in the
+              report is visible on screen. A progress overlay shows the current batch number.
+              Stops automatically if no more items are available or if the page stalls after
+              three consecutive retries.
+            </div>
+            <div class="location-bar">
+              <span class="loc">Expense list</span><span class="arrow">›</span>
+              <span class="loc">next to "Load More Items" link</span>
+            </div>
+          </div>
+
+          <div class="feature" id="view-only-missing">
+            <div class="feature-header">
+              <span class="feature-name">View Only Missing: Off / On</span>
+              <span class="tag page">On-page</span>
+            </div>
+            <div class="feature-desc">
+              Toggles a filter that hides all expenses that do <em>not</em> have
+              "Missing Required Fields" flagged. Useful for quickly finding only the
+              expenses that still need attention. The item count in the header updates
+              to reflect how many are currently visible. Also available on the Expense Report page.
+            </div>
+            <ul class="feature-steps">
+              <li><span class="step-num">1</span>Navigate to the expense list.</li>
+              <li><span class="step-num">2</span>Click <strong>View Only Missing: Off</strong> in the toolbar to enable the filter.</li>
+              <li><span class="step-num">3</span>Click again to show all expenses.</li>
+            </ul>
+          </div>
+
+          <div class="feature" id="search-expenses">
+            <div class="feature-header">
+              <span class="feature-name">Search Expenses</span>
+              <span class="tag new">New</span>
+              <span class="tag page">On-page</span>
+            </div>
+            <div class="feature-desc">
+              A text field injected into the toolbar after the Select by Month button. Filters
+              the visible expense list in real time as you type — no Enter needed. Matches against
+              the merchant name, location, and description of each item. Can be combined with
+              View Only Missing to narrow down further.
+            </div>
+            <ul class="feature-steps">
+              <li><span class="step-num">1</span>Type any part of a merchant name, location, or description into the <strong>Search expenses…</strong> field.</li>
+              <li><span class="step-num">2</span>Expenses that do not match are hidden instantly.</li>
+              <li><span class="step-num">3</span>Clear the field to show all expenses again.</li>
+            </ul>
+            <div class="note">
+              The item count in the header updates to reflect how many expenses are currently visible.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ON-PAGE BUTTONS — EXPENSE REPORT -->
+      <div class="section">
+        <div class="section-title">On-page buttons — Expense Report</div>
+        <div class="card">
+
+          <div class="feature">
+            <div class="feature-header">
+              <span class="feature-name">View Only Missing: Off / On</span>
+              <span class="tag page">On-page</span>
+            </div>
+            <div class="feature-desc">
+              Same filter as the expense list — hides items without "Missing Required Fields" so you
+              can focus on incomplete expenses. The <em>Expense Items (N)</em> label at the top
+              updates to reflect the visible count.
+            </div>
+            <ul class="feature-steps">
+              <li><span class="step-num">1</span>Open an Expense Report (page title shows <em>Expense Report: EXP…</em>).</li>
+              <li><span class="step-num">2</span>Click <strong>View Only Missing: Off</strong> next to the Add Existing button.</li>
+              <li><span class="step-num">3</span>Click again to restore the full list.</li>
+            </ul>
+          </div>
+
+          <div class="feature">
+            <div class="feature-header">
+              <span class="feature-name">Search Expenses</span>
+              <span class="tag new">New</span>
+              <span class="tag page">On-page</span>
+            </div>
+            <div class="feature-desc">
+              Same real-time search as the expense list. Injected into the Expense Report toolbar
+              next to the View Only Missing button. Filters by merchant, location, or description
+              as you type. Can be combined with View Only Missing.
+            </div>
+            <ul class="feature-steps">
+              <li><span class="step-num">1</span>Open an Expense Report.</li>
+              <li><span class="step-num">2</span>Type in the <strong>Search expenses…</strong> field next to Add Existing.</li>
+              <li><span class="step-num">3</span>Clear the field to show all items again.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TIPS -->
+      <div class="section">
+        <div class="section-title">Tips &amp; notes</div>
+        <div class="card">
+
+          <div class="feature">
+            <div class="feature-desc">
+              <strong>After reloading the extension</strong> — always refresh the Oracle tab (F5)
+              before clicking Fill with AI. When the extension is reloaded, any already-open tab
+              loses its connection to the extension runtime. The button will show
+              <em>"Extension was reloaded — please refresh this Oracle page"</em> if this happens.
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature-desc">
+              <strong>AI model</strong> — the extension uses Groq's <kbd>llama-3.3-70b-versatile</kbd>
+              model, which has strong reasoning for classification tasks and is completely free.
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature-desc">
+              <strong>Settings are saved automatically</strong> — Default Project and AI API Key
+              are saved to <kbd>chrome.storage.local</kbd> as you type. No Save button needed.
+              Settings are stored locally in your browser profile and are not synced across devices.
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature-desc">
+              <strong>Project field only filled when empty</strong> — Fill with AI never overwrites
+              a Project field that already has a value. It is safe to run on any expense.
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature-desc">
+              <strong>Troubleshooting AI results</strong> — if the wrong type is selected or
+              the description looks odd, open the popup and check the <em>Last AI run log</em>.
+              It shows the exact data sent to the AI, the raw response, and which type was matched.
+              Use the <strong>Copy</strong> button to share the log.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- GETTING AN API KEY -->
+      <div class="section" id="get-api-key">
+        <div class="section-title">Getting a Groq API Key</div>
+        <div class="card">
+
+          <div class="feature">
+            <div class="feature-header">
+              <span class="feature-name">Create your free Groq account</span>
+              <span class="tag setup">Free</span>
+            </div>
+            <div class="feature-desc">
+              Groq offers a generous free tier with thousands of requests per day — no credit card
+              or billing setup required at any point. The key starts with <kbd>gsk_</kbd>.
+            </div>
+            <ul class="feature-steps">
+              <li><span class="step-num">1</span>Go to <strong>console.groq.com</strong> and sign up for a free account (Google or GitHub login works — no form to fill).</li>
+              <li><span class="step-num">2</span>Once logged in, click <strong>API Keys</strong> in the left sidebar.</li>
+              <li><span class="step-num">3</span>Click <strong>Create API Key</strong>, give it any name (e.g. <em>Oracle Extension</em>), and click <strong>Submit</strong>.</li>
+              <li><span class="step-num">4</span>Copy the key shown — it starts with <kbd>gsk_</kbd>. <strong>You will only see it once</strong>, so copy it before closing the dialog.</li>
+              <li><span class="step-num">5</span>Open the extension popup, paste the key into the <em>Groq API Key</em> field, and wait for <em>Auto-saved</em>.</li>
+              <li><span class="step-num">6</span>Click <strong>Test API Key</strong> — you should see <em>"Groq key is valid!"</em> in green.</li>
+            </ul>
+            <div class="note">
+              Groq's free plan allows 14,400 requests per day and 30 per minute — far more than enough for daily expense use.
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature-header">
+              <span class="feature-name">Troubleshooting key errors</span>
+            </div>
+            <div class="feature-desc">
+              If <strong>Test API Key</strong> shows an error, here are the most common causes:
+            </div>
+            <ul class="feature-steps">
+              <li><span class="step-num">!</span><strong>Invalid API Key</strong> — the key was copied with extra spaces or is incomplete. Re-copy it directly from console.groq.com and paste again.</li>
+              <li><span class="step-num">!</span><strong>Quota exceeded</strong> — you have hit the free daily limit. It resets every 24 hours automatically.</li>
+              <li><span class="step-num">!</span><strong>No API key found</strong> — the key was not saved yet. Paste it in the popup and wait for the <em>Auto-saved</em> status before testing.</li>
+              <li><span class="step-num">!</span><strong>Extension context invalidated</strong> — the extension was reloaded. Refresh the Oracle tab (F5) and try again.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </body>
+</html>

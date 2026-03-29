@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <defs>
+    <clipPath id="cap16">
+      <rect width="16" height="16" rx="3.5"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="16" height="16" rx="3.5" fill="#111827"/>
+
+  <!-- Top green accent bar -->
+  <rect x="0" y="0" width="16" height="2" fill="#00DC82" clip-path="url(#cap16)"/>
+
+  <!-- "CI" — white, fills most of the canvas -->
+  <text
+    x="8" y="10"
+    font-family="'Segoe UI', 'Arial Black', Arial, sans-serif"
+    font-weight="900"
+    font-size="8"
+    fill="#ffffff"
+    text-anchor="middle"
+    dominant-baseline="middle">CI</text>
+
+  <!-- Bottom green dot — replaces "&T" which doesn't fit at this size -->
+  <circle cx="8" cy="14.5" r="1.5" fill="#00DC82"/>
+</svg>

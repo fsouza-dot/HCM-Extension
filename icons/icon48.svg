@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <clipPath id="cap48">
+      <rect width="48" height="48" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="48" height="48" rx="10" fill="#111827"/>
+
+  <!-- Top green accent bar -->
+  <rect x="0" y="0" width="48" height="3" fill="#00DC82" clip-path="url(#cap48)"/>
+
+  <!-- "CI" — white -->
+  <text
+    x="24" y="20"
+    font-family="'Segoe UI', 'Arial Black', Arial, sans-serif"
+    font-weight="900"
+    font-size="20"
+    fill="#ffffff"
+    text-anchor="middle"
+    dominant-baseline="middle">CI</text>
+
+  <!-- Hairline divider -->
+  <rect x="8" y="29" width="32" height="1" rx=".5" fill="#00DC82" opacity="0.30"/>
+
+  <!-- "&T" — green -->
+  <text
+    x="24" y="39"
+    font-family="'Segoe UI', 'Arial Black', Arial, sans-serif"
+    font-weight="900"
+    font-size="13"
+    fill="#00DC82"
+    text-anchor="middle"
+    dominant-baseline="middle">&amp;T</text>
+</svg>
